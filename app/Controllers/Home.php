@@ -96,6 +96,29 @@ class Home extends BaseController
         }
     }
 
+    public function renameHistory()
+    {
+        $id   = (int) $this->request->getPost('id');
+        $name = mb_substr(trim((string) $this->request->getPost('title')), 0, 120);
+        if ($id > 0 && $name !== '') {
+            try {
+                \Config\Database::connect()->table('chat_logs')->where('id', $id)->update(['user_message' => $name]);
+            } catch (\Throwable $e) {}
+        }
+        return $this->response->setJSON(['ok' => true]);
+    }
+
+    public function deleteHistory()
+    {
+        $id = (int) $this->request->getPost('id');
+        if ($id > 0) {
+            try {
+                \Config\Database::connect()->table('chat_logs')->where('id', $id)->delete();
+            } catch (\Throwable $e) {}
+        }
+        return $this->response->setJSON(['ok' => true]);
+    }
+
     private function balas(string $teks, string $ekspresi)
     {
         return $this->response->setJSON(['balasan' => $teks, 'ekspresi' => $ekspresi]);
