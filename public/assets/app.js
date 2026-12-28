@@ -16,6 +16,7 @@ const teks = {
   }
 };
 let lang = 'id';
+let activeMode = 'Chat';
 
 function tambahPesan(isi, kelas) {
   $('chat-stage').classList.add('has-messages');
@@ -40,8 +41,23 @@ function tambahPesan(isi, kelas) {
   return bubble;
 }
 
+function tambahRiwayat(judul) {
+  const list = $('history-list');
+  const first = list.querySelector('.history-item');
+  if (first && first.textContent === 'Obrolan Baru') {
+    first.textContent = judul;
+    return;
+  }
+  const li = document.createElement('li');
+  li.className = 'history-item active';
+  li.textContent = judul;
+  list.querySelectorAll('.history-item').forEach(el => el.classList.remove('active'));
+  list.prepend(li);
+}
+
 async function kirim(pesan) {
   tambahPesan(pesan, 'saya');
+  tambahRiwayat(pesan);
   const balon = tambahPesan('...', 'bot');
   try {
     const res = await fetch('index.php/chat', {
@@ -80,11 +96,35 @@ $('bahasa').onclick = () => {
 $('new-chat').onclick = () => {
   $('obrolan').replaceChildren();
   $('chat-stage').classList.remove('has-messages');
+  $('pesan').focus();
 };
 
 $('menu-toggle').onclick = () => {
-  $('sidebar').classList.toggle('open');
+  if (window.innerWidth <= 768) {
+    $('sidebar').classList.toggle('open');
+  } else {
+    $('sidebar').classList.toggle('collapsed');
+  }
 };
+
+document.querySelectorAll('.mode-pill').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeMode = btn.textContent.trim();
+    $('pesan').placeholder = activeMode === 'Cowork'
+      ? 'Mode Cowork aktif — tulis tugas Anda...'
+      : teks[lang].ph;
+  };
+});
+
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.onclick = () => {
+    const label = btn.textContent.trim();
+    $('pesan').placeholder = label + ' — ketik pertanyaan Anda...';
+    $('pesan').focus();
+  };
+});
 
 $('form').onsubmit = e => {
   e.preventDefault();
