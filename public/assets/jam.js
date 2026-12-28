@@ -1,19 +1,5 @@
 const $ = id => document.getElementById(id);
-// [negara, ibu kota, zona, lintang, bujur, kode peta, mata uang, bahasa, sapaan]  (koordinat = kota acuan zona)
-const NEGARA = [
-  ['Indonesia','Jakarta','Asia/Jakarta',-6.2,106.8,'360','Rupiah','Indonesia','Halo'],
-  ['Jepang','Tokyo','Asia/Tokyo',35.7,139.7,'392','Yen','Jepang','Konnichiwa'],
-  ['Tiongkok','Beijing','Asia/Shanghai',31.2,121.5,'156','Yuan','Mandarin','Ni hao'],
-  ['India','New Delhi','Asia/Kolkata',22.6,88.4,'356','Rupee','Hindi, Inggris','Namaste'],
-  ['Arab Saudi','Riyadh','Asia/Riyadh',24.7,46.7,'682','Riyal','Arab','Marhaban'],
-  ['Mesir','Kairo','Africa/Cairo',30,31.2,'818','Pound Mesir','Arab','Ahlan'],
-  ['Inggris Raya','London','Europe/London',51.5,-0.1,'826','Pound sterling','Inggris','Hello'],
-  ['Prancis','Paris','Europe/Paris',48.9,2.35,'250','Euro','Prancis','Bonjour'],
-  ['Brasil','Brasília','America/Sao_Paulo',-23.5,-46.6,'076','Real','Portugis','Olá'],
-  ['Amerika Serikat','Washington, D.C.','America/New_York',40.7,-74,'840','Dolar AS','Inggris','Hello'],
-  ['Meksiko','Kota Meksiko','America/Mexico_City',19.4,-99.1,'484','Peso','Spanyol','Hola'],
-  ['Australia','Canberra','Australia/Sydney',-33.9,151.2,'036','Dolar Australia','Inggris',"G'day"],
-];
+// NEGARA diisi server dari tabel `negara`
 const RAD = Math.PI / 180;
 const bungkus = x => ((x + 540) % 360) - 180;
 
