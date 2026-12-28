@@ -15,7 +15,11 @@
 #--------------------------------------------------------------------
 
 # CI_ENVIRONMENT = production
+CI_ENVIRONMENT = production
 
+ai.apiKey = sk-f1bb75c07a6f417f927ea80fa39230c0
+ai.baseURL = https://api.deepseek.com
+ai.model = deepseek-chat
 #--------------------------------------------------------------------
 # APP
 #--------------------------------------------------------------------
@@ -30,13 +34,13 @@
 # DATABASE
 #--------------------------------------------------------------------
 
-# database.default.hostname = localhost
-# database.default.database = ci4
-# database.default.username = root
-# database.default.password = root
-# database.default.DBDriver = MySQLi
-# database.default.DBPrefix =
-# database.default.port = 3306
+database.default.hostname = sql202.infinityfree.com
+database.default.database = if0_43795165_ino
+database.default.username = if0_43795165
+database.default.password = DmRUtw650cJ
+database.default.DBDriver = MySQLi
+database.default.DBPrefix =
+database.default.port = 3306
 
 # If you use MySQLi as tests, first update the values of Config\Database::$tests.
 # database.tests.hostname = localhost
