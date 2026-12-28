@@ -1,12 +1,17 @@
-# Link web: http://penjagabumi.gamer.gd
-name: CI -> Deploy ke InfinityFree via FTP
+# Link Web Proyek: https://ino-chatbot.infinityfreeapp.com
+
+name: Deploy CodeIgniter 4 to InfinityFree via FTP
+
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
-  build:
+  deploy:
+    name: Deploy via FTP
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -14,45 +19,25 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
-          extensions: intl, mbstring, mysqli
+          php-version: '8.2'
+          extensions: mbstring, intl, curl, json
+          tools: composer:v2
 
       - name: Install Composer dependencies
+        if: hashFiles('composer.json') != ''
         run: composer install --no-dev --optimize-autoloader --no-interaction
 
-      - name: Sesuaikan struktur untuk htdocs
-        run: |
-          sed -i "s|\.\./app/Config/Paths.php|ci4app/app/Config/Paths.php|g" public/index.php
-          echo "Require all denied" > .htaccess
-
-      # --no-perms dipakai karena InfinityFree menolak CHMOD via FTP (550 Could not change perms)
-      - name: Upload via FTP (lftp)
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_PORT: ${{ secrets.FTP_PORT }}
-        run: |
-          sudo apt-get update && sudo apt-get install -y lftp
-          PORT="${FTP_PORT:-21}"
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -p "$PORT" "$FTP_SERVER" << 'EOF'
-          set cmd:fail-exit true
-          set ftp:ssl-allow false
-          set ftp:passive-mode true
-          set net:max-retries 5
-          set net:reconnect-interval-base 3
-          set net:timeout 30
-          mkdir -p -f htdocs/ci4app
-          mirror -R --parallel=1 --only-newer --no-perms --verbose \
-            --exclude ^\.git \
-            --exclude ^public/ \
-            --exclude ^tests/ \
-            --exclude ^build/ \
-            --exclude \.log$ \
-            --exclude \.md$ \
-            --exclude ^env$ \
-            ./ ./htdocs/ci4app
-          mirror -R --parallel=1 --only-newer --no-perms --verbose \
-            ./public ./htdocs
-          bye
-          EOF
+      - name: Sync files to InfinityFree via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            **/tests/**
+            .env
