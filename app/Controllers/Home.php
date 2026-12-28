@@ -65,6 +65,18 @@ class Home extends BaseController
         $riwayat[] = ['role' => 'assistant', 'content' => $teks];
         session()->set('riwayat', array_slice($riwayat, -6));
 
+        try {
+            $db = \Config\Database::connect();
+            $db->table('chat_logs')->insert([
+                'user_message' => $pesan,
+                'bot_reply'    => $teks,
+                'lang'         => $en ? 'en' : 'id',
+                'created_at'   => date('Y-m-d H:i:s'),
+            ]);
+        } catch (\Throwable $e) {
+            log_message('error', 'DB: ' . $e->getMessage());
+        }
+
         return $this->balas($teks, 'senang');
     }
 
