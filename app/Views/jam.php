@@ -3,33 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jam Dunia</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&display=swap" rel="stylesheet">
-  <link href="assets/jam.css" rel="stylesheet">
+  <title>Observatorium Waktu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+  <link href="assets/jam.css?v=3" rel="stylesheet">
 </head>
 <body>
+  <header><h1>Observatorium Waktu</h1><p>Lihat matahari berjalan di atas Bumi. Geser bola dunia, pilih kota, atau lompati waktu.</p></header>
   <main>
-    <h1>Jam Dunia</h1>
-    <section id="utama">
-      <div class="langit" aria-hidden="true"><i></i></div>
-      <svg id="analog" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="47"/>
-        <circle class="tanda" cx="50" cy="50" r="42" pathLength="120"/>
-        <line id="h" x1="50" y1="50" x2="50" y2="26"/>
-        <line id="m" x1="50" y1="50" x2="50" y2="16"/>
-        <line id="s" x1="50" y1="56" x2="50" y2="13"/>
-      </svg>
-      <div>
-        <h2 id="negara"></h2>
-        <p id="digital"></p>
-        <p id="tanggal"></p>
-        <dl id="info"></dl>
-      </div>
+    <section class="bola">
+      <canvas id="globe" aria-label="Bola dunia dengan wilayah siang dan malam"></canvas>
+      <label for="geser">Mesin waktu: <output id="lompat">sekarang</output></label>
+      <input id="geser" type="range" min="-24" max="24" step="0.25" value="0">
+      <div><button id="putar" type="button">Putar 24 jam</button> <button id="reset" type="button">Kembali ke sekarang</button></div>
     </section>
-    <input id="cari" type="search" placeholder="Cari negara atau kota" aria-label="Cari negara atau kota">
-    <div id="daftar"></div>
-    <p id="kosong" hidden>Negara tidak ditemukan. Coba kata lain.</p>
+    <section class="panel">
+      <h2 id="negara"></h2>
+      <p id="digital"></p>
+      <p id="tanggal"></p>
+      <dl id="info"></dl>
+      <h3>Jam yang cocok untuk menelepon</h3>
+      <div id="pita"></div>
+      <p id="saran"></p>
+    </section>
   </main>
-  <script src="assets/jam.js"></script>
+  <nav id="daftar" aria-label="Pilih kota"></nav>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="assets/jam.js?v=3"></script>
 </body>
 </html>
