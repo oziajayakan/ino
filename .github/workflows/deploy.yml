@@ -25,6 +25,7 @@ jobs:
           sed -i "s|\.\./app/Config/Paths.php|ci4app/app/Config/Paths.php|g" public/index.php
           echo "Require all denied" > .htaccess
 
+      # --no-perms dipakai karena InfinityFree menolak CHMOD via FTP (550 Could not change perms)
       - name: Upload via FTP (lftp)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -38,12 +39,11 @@ jobs:
           set cmd:fail-exit true
           set ftp:ssl-allow false
           set ftp:passive-mode true
-          set ftp:use-site-chmod false
           set net:max-retries 5
           set net:reconnect-interval-base 3
           set net:timeout 30
           mkdir -p -f htdocs/ci4app
-          mirror -R --parallel=1 --only-newer --verbose \
+          mirror -R --parallel=1 --only-newer --no-perms --verbose \
             --exclude ^\.git \
             --exclude ^public/ \
             --exclude ^tests/ \
@@ -52,7 +52,7 @@ jobs:
             --exclude \.md$ \
             --exclude ^env$ \
             ./ ./htdocs/ci4app
-          mirror -R --parallel=1 --only-newer --verbose \
+          mirror -R --parallel=1 --only-newer --no-perms --verbose \
             ./public ./htdocs
           bye
           EOF
