@@ -80,6 +80,22 @@ class Home extends BaseController
         return $this->balas($teks, 'senang');
     }
 
+    public function history()
+    {
+        try {
+            $db   = \Config\Database::connect();
+            $rows = $db->table('chat_logs')
+                ->orderBy('id', 'ASC')
+                ->limit(30)
+                ->get()
+                ->getResultArray();
+
+            return $this->response->setJSON($rows);
+        } catch (\Throwable $e) {
+            return $this->response->setJSON([]);
+        }
+    }
+
     private function balas(string $teks, string $ekspresi)
     {
         return $this->response->setJSON(['balasan' => $teks, 'ekspresi' => $ekspresi]);

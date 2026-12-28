@@ -89,7 +89,22 @@ function pasangBahasa() {
 
 $('bahasa').onclick = () => {
   lang = lang === 'id' ? 'en' : 'id';
-  pasangBahasa();
+  async function muatRiwayat() {
+  try {
+    const res = await fetch('index.php/history');
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (!Array.isArray(rows) || rows.length === 0) return;
+    rows.forEach(r => {
+      tambahPesan(r.user_message, 'saya');
+      tambahPesan(r.bot_reply, 'bot');
+      tambahRiwayat(r.user_message);
+    });
+  } catch (_) {}
+}
+
+pasangBahasa();
+muatRiwayat();
 };
 
 $('new-chat').onclick = () => {
@@ -113,4 +128,19 @@ $('form').onsubmit = e => {
   $('pesan').value = '';
 };
 
+async function muatRiwayat() {
+  try {
+    const res = await fetch('index.php/history');
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (!Array.isArray(rows) || rows.length === 0) return;
+    rows.forEach(r => {
+      tambahPesan(r.user_message, 'saya');
+      tambahPesan(r.bot_reply, 'bot');
+      tambahRiwayat(r.user_message);
+    });
+  } catch (_) {}
+}
+
 pasangBahasa();
+muatRiwayat();
