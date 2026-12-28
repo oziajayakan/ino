@@ -16,7 +16,6 @@ const teks = {
   }
 };
 let lang = 'id';
-let activeMode = 'Chat';
 
 function tambahPesan(isi, kelas) {
   $('chat-stage').classList.add('has-messages');
@@ -106,25 +105,6 @@ $('menu-toggle').onclick = () => {
     $('sidebar').classList.toggle('collapsed');
   }
 };
-
-document.querySelectorAll('.mode-pill').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeMode = btn.textContent.trim();
-    $('pesan').placeholder = activeMode === 'Cowork'
-      ? 'Mode Cowork aktif — tulis tugas Anda...'
-      : teks[lang].ph;
-  };
-});
-
-document.querySelectorAll('.nav-item').forEach(btn => {
-  btn.onclick = () => {
-    const label = btn.textContent.trim();
-    $('pesan').placeholder = label + ' — ketik pertanyaan Anda...';
-    $('pesan').focus();
-  };
-});
 
 $('form').onsubmit = e => {
   e.preventDefault();

@@ -6,7 +6,7 @@
   <title>Ino AI</title>
   <link rel="icon" href="assets/ino-logo.png" type="image/png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="assets/style.css?v=6" rel="stylesheet">
+  <link href="assets/style.css?v=7" rel="stylesheet">
 </head>
 <body>
   <div class="app-shell">
@@ -19,16 +19,10 @@
         <button id="new-chat" class="nav-btn active" type="button">
           <span class="icon">+</span> Buat baru
         </button>
-        <nav class="nav-list">
-          <button class="nav-item" type="button"><span class="icon">🔍</span> Cari</button>
-          <button class="nav-item" type="button"><span class="icon">📁</span> Proyek</button>
-          <button class="nav-item" type="button"><span class="icon">📚</span> Pustaka Anda</button>
-          <button class="nav-item" type="button"><span class="icon">&lt;/&gt;</span> Code</button>
-        </nav>
       </div>
 
       <div class="sidebar-section">
-        <div class="section-title">Chat dan tugas</div>
+        <div class="section-title">Riwayat Chat</div>
         <ul id="history-list" class="history-list">
           <li class="history-item active">Obrolan Baru</li>
         </ul>
@@ -39,7 +33,7 @@
           <div class="user-avatar">I</div>
           <div class="user-meta">
             <span class="user-name">Ino User</span>
-            <span class="user-plan">Free</span>
+            <span class="user-plan">Online</span>
           </div>
         </div>
         <button id="bahasa" class="lang-btn" type="button">EN</button>
@@ -49,7 +43,7 @@
     <main class="main-area" id="main-area">
       <header class="topbar">
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle Sidebar">☰</button>
-        <div class="plan-badge">Paket Free · <span>Ino AI</span></div>
+        <div class="plan-badge"><span>Ino AI</span></div>
       </header>
 
       <div class="chat-stage" id="chat-stage">
@@ -67,12 +61,9 @@
             <input id="pesan" maxlength="500" autocomplete="off" required placeholder="Apa yang bisa saya bantu hari ini?" aria-label="Pesan">
             <div class="composer-bar">
               <div class="composer-left">
-                <button type="button" class="icon-btn" title="Tambah">+</button>
-                <button type="button" class="mode-pill active">Chat</button>
-                <button type="button" class="mode-pill">Cowork</button>
+                <span class="model-label">Ino 1.0</span>
               </div>
               <div class="composer-right">
-                <span class="model-label">Ino 1.0</span>
                 <button id="kirim" class="send-btn" type="submit" aria-label="Kirim">↑</button>
               </div>
             </div>
@@ -82,6 +73,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/app.js?v=7"></script>
 </body>
 </html>
