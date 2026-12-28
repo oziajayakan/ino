@@ -5,36 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Penjaga Bumi</title>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
-  <link href="<?= base_url('assets/style.css') ?>" rel="stylesheet">
+  <link href="assets/style.css?v=2" rel="stylesheet">
 </head>
 <body>
   <main>
-    <header>
+    <section class="panggung">
+      <svg id="bumi" class="senang" viewBox="0 0 200 200" role="img" aria-label="Karakter Bumi">
+        <defs><clipPath id="bulat"><circle cx="100" cy="100" r="84"/></clipPath></defs>
+        <circle cx="100" cy="100" r="96" fill="#bfe9ff" opacity=".18"/>
+        <circle cx="100" cy="100" r="84" fill="#35a7e8"/>
+        <g clip-path="url(#bulat)" fill="#63cf6e">
+          <path d="M10 62C30 20 82 8 104 30c10 18-20 16-22 30s-26 8-34 24-34 4-38-22z"/>
+          <path d="M122 146c6-22 40-34 68-20l-6 50-50 18c-16-14-20-30-12-48z"/>
+          <path d="M150 34c18 2 34 20 34 34-14 8-24-6-36-10s-12-22 2-24z"/>
+        </g>
+        <g class="mata"><ellipse cx="74" cy="94" rx="11" ry="14" fill="#10263b"/><ellipse cx="126" cy="94" rx="11" ry="14" fill="#10263b"/><circle cx="78" cy="88" r="4" fill="#fff"/><circle cx="130" cy="88" r="4" fill="#fff"/></g>
+        <g fill="#ff8fa3" opacity=".7"><ellipse cx="54" cy="118" rx="11" ry="7"/><ellipse cx="146" cy="118" rx="11" ry="7"/></g>
+        <g fill="none" stroke="#10263b" stroke-width="7" stroke-linecap="round">
+          <path class="m-senang" d="M78 122q22 26 44 0"/>
+          <path class="m-sedih" d="M80 138q20-20 40 0"/>
+          <path class="m-bingung" d="M84 132q8-8 16 0t16 0"/>
+        </g>
+        <ellipse class="m-bicara" cx="100" cy="132" rx="14" ry="11" fill="#10263b"/>
+      </svg>
       <h1>Penjaga Bumi</h1>
-      <button id="bahasa" type="button">English</button>
-    </header>
+    </section>
 
-    <svg id="bumi" class="senang" viewBox="0 0 200 200" role="img" aria-label="Karakter Bumi">
-      <circle cx="100" cy="100" r="88" fill="#3aa6e0"/>
-      <path fill="#5cc46a" d="M36 52q30-34 66-24 8 18-14 24t-20 22q-22 8-32-22zM132 128q28-18 48-6-10 40-46 58-18-20-2-52z"/>
-      <g class="mata" fill="#10263b"><circle cx="72" cy="92" r="9"/><circle cx="128" cy="92" r="9"/></g>
-      <g fill="none" stroke="#10263b" stroke-width="7" stroke-linecap="round">
-        <path class="m-senang" d="M70 122q30 30 60 0"/>
-        <path class="m-sedih" d="M74 140q26-24 52 0"/>
-        <path class="m-bingung" d="M76 132h48"/>
-      </g>
-      <ellipse class="m-bicara" cx="100" cy="132" rx="17" ry="12" fill="#10263b"/>
-    </svg>
-
-    <div id="obrolan" aria-live="polite"></div>
-    <div id="saran"></div>
-
-    <form id="form">
-      <input id="pesan" maxlength="200" autocomplete="off" required aria-label="Pesan">
-      <button id="kirim">Kirim</button>
-    </form>
+    <section class="jendela">
+      <header><span>Bumi sedang online</span><button id="bahasa" type="button">English</button></header>
+      <div id="obrolan" aria-live="polite"></div>
+      <div id="saran"></div>
+      <form id="form">
+        <input id="pesan" maxlength="200" autocomplete="off" required aria-label="Pesan">
+        <button id="kirim">Kirim</button>
+      </form>
+    </section>
   </main>
-  <script>const URL_CHAT = <?= json_encode(site_url('chat')) ?>;</script>
-  <script src="<?= base_url('assets/app.js') ?>"></script>
+  <script src="assets/app.js?v=2"></script>
 </body>
 </html>

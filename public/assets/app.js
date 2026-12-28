@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const teks = {
-  id: { halo:'Halo! Aku Bumi. Mau ngobrol soal apa?', ph:'Tulis pertanyaanmu', kirim:'Kirim', lain:'English', error:'Pesan gagal dikirim. Coba lagi.', saran:['Sampah plastik','Hemat air','Perubahan iklim'] },
-  en: { halo:'Hi! I am Earth. What shall we talk about?', ph:'Type your question', kirim:'Send', lain:'Indonesia', error:'Message not sent. Try again.', saran:['Plastic waste','Save water','Climate change'] }
+  id: { halo:'Halo! Aku Bumi. Mau ngobrol soal apa?', ph:'Tulis pesan', kirim:'Kirim', lain:'English', error:'Server tidak membalas', saran:['Sampah plastik','Hemat air','Perubahan iklim'] },
+  en: { halo:'Hi! I am Earth. What shall we talk about?', ph:'Type a message', kirim:'Send', lain:'Indonesia', error:'The server did not answer', saran:['Plastic waste','Save water','Climate change'] }
 };
 let lang = 'id';
 
@@ -11,23 +11,27 @@ function tulis(isi, kelas) {
   p.className = kelas || '';
   $('obrolan').appendChild(p);
   $('obrolan').scrollTop = $('obrolan').scrollHeight;
+  return p;
 }
-function muka(nama) { $('bumi').setAttribute('class', nama); }
+const muka = nama => $('bumi').setAttribute('class', nama);
 
 async function kirim(pesan) {
   tulis(pesan, 'saya');
+  const balon = tulis('...');
   muka('bingung');
   try {
-    const res = await fetch(URL_CHAT, { method:'POST', body:new URLSearchParams({ pesan, lang }) });
-    if (!res.ok) throw new Error(res.status);
+    // alamat relatif, jadi tidak bergantung pada app.baseURL
+    const res = await fetch('index.php/chat', { method:'POST', body:new URLSearchParams({ pesan, lang }) });
+    if (!res.ok) throw new Error('kode ' + res.status);
     const data = await res.json();
-    tulis(data.balasan);
+    balon.textContent = data.balasan;
     muka('bicara');
     setTimeout(() => muka(data.ekspresi), 1500);
   } catch (e) {
-    tulis(teks[lang].error);
+    balon.textContent = teks[lang].error + ' (' + e.message + ')';
     muka('sedih');
   }
+  $('obrolan').scrollTop = $('obrolan').scrollHeight;
 }
 
 function pasangBahasa() {
