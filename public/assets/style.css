@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0f2a44;color:#f2f8ff;font:500 16px/1.5 "Baloo 2",system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:28px;font-weight:800}
+button,input{font:inherit;border-radius:999px;border:2px solid transparent;padding:8px 16px}
+button{background:#ffd45c;color:#10263b;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#bumi{width:190px;align-self:center;animation:melayang 4s ease-in-out infinite}
+.mata{animation:kedip 5s infinite;transform-origin:100px 92px}
+.m-senang,.m-sedih,.m-bingung,.m-bicara{display:none}
+.senang .m-senang,.sedih .m-sedih,.bingung .m-bingung,.bicara .m-bicara{display:block}
+.bicara .m-bicara{animation:mulut .25s infinite alternate;transform-origin:100px 132px}
+#obrolan{height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+#obrolan p{margin:0;padding:8px 14px;border-radius:16px;max-width:85%;background:#f2f8ff;color:#10263b;align-self:flex-start}
+#obrolan p.saya{background:#5cc46a;align-self:flex-end}
+#saran{display:flex;flex-wrap:wrap;gap:8px}
+#saran button{background:none;color:#f2f8ff;border-color:#4d7397;padding:4px 12px}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0}
+@keyframes melayang{50%{transform:translateY(-8px)}}
+@keyframes kedip{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes mulut{to{transform:scaleY(.3)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
