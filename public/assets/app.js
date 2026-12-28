@@ -1,35 +1,58 @@
 const $ = id => document.getElementById(id);
 const teks = {
-  id: { halo:'Halo! Aku Bumi. Mau ngobrol soal apa?', ph:'Tulis pesan', kirim:'Kirim', lain:'English', error:'Server tidak membalas', saran:['Sampah plastik','Hemat air','Perubahan iklim'] },
-  en: { halo:'Hi! I am Earth. What shall we talk about?', ph:'Type a message', kirim:'Send', lain:'Indonesia', error:'The server did not answer', saran:['Plastic waste','Save water','Climate change'] }
+  id: {
+    greeting: 'Malam, gimana kabarnya?',
+    ph: 'Apa yang bisa saya bantu hari ini?',
+    lain: 'EN',
+    error: 'Server tidak membalas',
+    saran: ['Sampah plastik', 'Hemat air', 'Perubahan iklim']
+  },
+  en: {
+    greeting: 'Evening, how are you doing?',
+    ph: 'How can I help you today?',
+    lain: 'ID',
+    error: 'The server did not answer',
+    saran: ['Plastic waste', 'Save water', 'Climate change']
+  }
 };
 let lang = 'id';
 
-function tulis(isi, kelas) {
-  const p = document.createElement('p');
-  p.textContent = isi;
-  p.className = kelas || '';
-  $('obrolan').appendChild(p);
+function tambahPesan(isi, kelas) {
+  $('chat-stage').classList.add('has-messages');
+  const row = document.createElement('div');
+  row.className = 'msg-row ' + (kelas || 'bot');
+
+  if (kelas !== 'saya') {
+    const img = document.createElement('img');
+    img.src = 'assets/ino-logo.png';
+    img.alt = 'Ino AI';
+    img.className = 'msg-avatar';
+    row.appendChild(img);
+  }
+
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.textContent = isi;
+  row.appendChild(bubble);
+
+  $('obrolan').appendChild(row);
   $('obrolan').scrollTop = $('obrolan').scrollHeight;
-  return p;
+  return bubble;
 }
-const muka = nama => $('bumi').setAttribute('class', nama);
 
 async function kirim(pesan) {
-  tulis(pesan, 'saya');
-  const balon = tulis('...');
-  muka('bingung');
+  tambahPesan(pesan, 'saya');
+  const balon = tambahPesan('...', 'bot');
   try {
-    // alamat relatif, jadi tidak bergantung pada app.baseURL
-    const res = await fetch('index.php/chat', { method:'POST', body:new URLSearchParams({ pesan, lang }) });
+    const res = await fetch('index.php/chat', {
+      method: 'POST',
+      body: new URLSearchParams({ pesan, lang })
+    });
     if (!res.ok) throw new Error('kode ' + res.status);
     const data = await res.json();
     balon.textContent = data.balasan;
-    muka('bicara');
-    setTimeout(() => muka(data.ekspresi), 1500);
   } catch (e) {
     balon.textContent = teks[lang].error + ' (' + e.message + ')';
-    muka('sedih');
   }
   $('obrolan').scrollTop = $('obrolan').scrollHeight;
 }
@@ -37,8 +60,8 @@ async function kirim(pesan) {
 function pasangBahasa() {
   const t = teks[lang];
   document.documentElement.lang = lang;
+  $('greeting-text').textContent = t.greeting;
   $('pesan').placeholder = t.ph;
-  $('kirim').textContent = t.kirim;
   $('bahasa').textContent = t.lain;
   $('saran').replaceChildren(...t.saran.map(s => {
     const b = document.createElement('button');
@@ -47,16 +70,27 @@ function pasangBahasa() {
     b.onclick = () => kirim(s);
     return b;
   }));
-  $('obrolan').replaceChildren();
-  tulis(t.halo);
-  muka('senang');
 }
 
-$('bahasa').onclick = () => { lang = lang === 'id' ? 'en' : 'id'; pasangBahasa(); };
+$('bahasa').onclick = () => {
+  lang = lang === 'id' ? 'en' : 'id';
+  pasangBahasa();
+};
+
+$('new-chat').onclick = () => {
+  $('obrolan').replaceChildren();
+  $('chat-stage').classList.remove('has-messages');
+};
+
+$('menu-toggle').onclick = () => {
+  $('sidebar').classList.toggle('open');
+};
+
 $('form').onsubmit = e => {
   e.preventDefault();
   const pesan = $('pesan').value.trim();
   if (pesan) kirim(pesan);
   $('pesan').value = '';
 };
+
 pasangBahasa();
