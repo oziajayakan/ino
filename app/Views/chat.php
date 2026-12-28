@@ -6,7 +6,7 @@
   <title>Ino AI</title>
   <link rel="icon" href="assets/ino-logo.png" type="image/png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="assets/style.css?v=7" rel="stylesheet">
+  <link href="assets/style.css?v=8" rel="stylesheet">
 </head>
 <body>
   <div class="app-shell">
@@ -73,6 +73,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/app.js?v=7"></script>
+  <script src="assets/app.js?v=8"></script>
 </body>
 </html>

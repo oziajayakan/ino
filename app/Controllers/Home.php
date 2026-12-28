@@ -37,7 +37,7 @@ class Home extends BaseController
 
         try {
             // format Chat Completions, dipakai penyedia yang kompatibel dengan OpenAI
-            $sistem = 'Kamu "Bumi", karakter ramah yang membantu soal lingkungan dan pertanyaan umum. '
+            $sistem = 'Kamu "Ino AI", asisten AI ramah yang membantu menjawab berbagai pertanyaan pengguna. '
                 . 'Jawab singkat (maksimal 4 kalimat), tanpa markdown, dalam bahasa ' . ($en ? 'Inggris.' : 'Indonesia.');
             $res = service('curlrequest')->post($url . '/chat/completions', [
                 'headers' => ['Authorization' => 'Bearer ' . $kunci],
