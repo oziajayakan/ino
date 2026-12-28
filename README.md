@@ -1,36 +1,31 @@
 # Ino AI
 
-Asisten AI berbasis web yang dibangun menggunakan **CodeIgniter 4** dengan antarmuka dark-mode modern, manajemen riwayat obrolan persisten, serta pipeline **CI/CD otomatis via GitHub Actions** ke shared hosting (InfinityFree).
+Aplikasi chatbot berbasis web menggunakan **CodeIgniter 4** dengan antarmuka dark mode, manajemen riwayat percakapan, serta deployment otomatis menggunakan **GitHub Actions** ke shared hosting (InfinityFree).
 
-🌐 **Live Demo:** [https://ino.wuaze.com](https://ino.wuaze.com)
+Live Demo: https://ino.wuaze.com
 
----
+## Fitur
 
-## ✨ Fitur Utama
+- Antarmuka chat dark mode responsif dengan sidebar yang dapat diperkecil.
+- Manajemen riwayat percakapan per sesi (simpan otomatis, ganti nama, dan hapus).
+- Dukungan dua bahasa (Indonesia dan Inggris).
+- Integrasi API OpenAI-compatible (`/chat/completions`) yang dapat dikonfigurasi melalui `.env` (mendukung Google Gemini, DeepSeek, atau Groq).
+- Penyimpanan log percakapan ke database MySQL (`chat_logs`).
+- Pembatasan permintaan (rate limiting) per IP dan harian.
 
-- **Antarmuka Modern (Dark Mode):** Desain responsif dengan sidebar yang dapat diperkecil/disembunyikan (*collapsible sidebar*) di desktop maupun mobile.
-- **Manajemen Riwayat Obrolan:** Setiap sesi percakapan dikelompokkan menjadi satu item riwayat yang persisten saat halaman di-refresh, lengkap dengan menu **Ganti nama** dan **Hapus**.
-- **Dukungan Multi-Bahasa:** Pengaturan bahasa antarmuka dan respons AI (**Indonesia** / **English**).
-- **Integrasi AI Fleksibel:** Mendukung API OpenAI-compatible (`/chat/completions`) seperti **Google Gemini**, **DeepSeek**, atau **Groq** melalui konfigurasi `.env`.
-- **Pencatatan Database MySQL:** Menyimpan log percakapan ke tabel `chat_logs` secara otomatis.
-- **Rate Limiting:** Pembatasan permintaan per IP dan harian untuk menjaga kuota API.
-
----
-
-## 🛠️ Tech Stack
+## Teknologi
 
 - **Backend:** PHP 8.2, CodeIgniter 4
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript
-- **Database:** MySQL / MariaDB (`MySQLi`)
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Database:** MySQL (`MySQLi`)
 - **CI/CD:** GitHub Actions (`SamKirkland/FTP-Deploy-Action`)
 - **Hosting:** InfinityFree
 
----
+## Konfigurasi
 
-## 🚀 Konfigurasi & Instalasi
+### 1. Database
 
-### 1. Database MySQL
-Buat tabel `chat_logs` pada database Anda:
+Buat tabel `chat_logs` pada database MySQL:
 
 ```sql
 CREATE TABLE chat_logs (
@@ -43,6 +38,7 @@ CREATE TABLE chat_logs (
 ```
 
 ### 2. Environment (`.env`)
+
 Buat file `.env` di root proyek (atau `/htdocs/.env` pada server):
 
 ```ini
@@ -60,14 +56,10 @@ database.default.DBDriver = MySQLi
 database.default.port = 3306
 ```
 
----
+## CI/CD Deployment
 
-## ⚙️ CI/CD Deployment (GitHub Actions)
+Setiap push ke branch `main` akan menjalankan workflow `.github/workflows/deploy.yml`:
 
-Setiap push ke branch `main` akan memicu workflow `.github/workflows/deploy.yml` untuk:
 1. Checkout repository.
-2. Menyiapkan PHP 8.2 & menginstal dependensi Composer (`--no-dev --optimize-autoloader`).
-3. Melakukan sinkronisasi file ke `/htdocs/` melalui FTP menggunakan GitHub Secrets:
-   - `FTP_SERVER`
-   - `FTP_USERNAME`
-   - `FTP_PASSWORD`
+2. Setup PHP 8.2 dan instalasi dependensi Composer (`--no-dev --optimize-autoloader`).
+3. Sinkronisasi file ke direktori `/htdocs/` via FTP menggunakan GitHub Secrets (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`).
