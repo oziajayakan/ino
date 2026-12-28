@@ -4,4 +4,4 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
-$routes->get('data', 'Home::data');
+$routes->post('chat', 'Home::chat');
