@@ -6,7 +6,7 @@
   <title>Ino AI</title>
   <link rel="icon" href="assets/ino-logo.png" type="image/png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="assets/style.css?v=8" rel="stylesheet">
+  <link href="assets/style.css?v=10" rel="stylesheet">
 </head>
 <body>
   <div class="app-shell">
