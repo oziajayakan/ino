@@ -210,13 +210,20 @@ $('new-chat').onclick = () => {
   $('pesan').focus();
 };
 
-$('menu-toggle').onclick = () => {
+$('menu-toggle').onclick = e => {
+  e.stopPropagation();
   if (window.innerWidth <= 768) {
     $('sidebar').classList.toggle('open');
   } else {
     $('sidebar').classList.toggle('collapsed');
   }
 };
+
+$('main-area').addEventListener('click', () => {
+  if (window.innerWidth <= 768 && $('sidebar').classList.contains('open')) {
+    $('sidebar').classList.remove('open');
+  }
+});
 
 $('form').onsubmit = e => {
   e.preventDefault();
