@@ -68,11 +68,10 @@
               </div>
             </div>
           </form>
-          <div id="saran" class="saran"></div>
         </div>
       </div>
     </main>
   </div>
-  <script src="assets/app.js?v=10"></script>
+  <script src="assets/app.js?v=11"></script>
 </body>
 </html>

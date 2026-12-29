@@ -188,13 +188,6 @@ function pasangBahasa() {
   $('greeting-text').textContent = t.greeting;
   $('pesan').placeholder = t.ph;
   $('bahasa').textContent = t.lain;
-  $('saran').replaceChildren(...t.saran.map(s => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = s;
-    b.onclick = () => kirim(s);
-    return b;
-  }));
 }
 
 $('bahasa').onclick = () => {
